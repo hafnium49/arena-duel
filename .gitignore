@@ -1,0 +1,17 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Logs / temp
+*.log
+.tmp/
+node_modules/
+
+# Local probes / screenshots used during development
+_probe.html
+*.local.html

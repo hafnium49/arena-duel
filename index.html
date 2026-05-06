@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arena Duel — 3D FPS</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+
+        <div id="hud">
+            <div id="crosshair">
+                <div class="crosshair-line crosshair-h"></div>
+                <div class="crosshair-line crosshair-v"></div>
+            </div>
+
+            <div id="match-info">
+                <div id="match-timer">00:00</div>
+                <div id="match-label">ARENA DUEL</div>
+            </div>
+
+            <div id="notification"></div>
+
+            <div id="minimap-wrap">
+                <div id="minimap-label">RADAR</div>
+                <canvas id="minimap" width="220" height="220"></canvas>
+                <div id="minimap-status">
+                    <span class="los-dot los-yes"></span><span id="los-text">CONTACT</span>
+                </div>
+            </div>
+
+            <div id="status-bar">
+                <div class="status-block">
+                    <div class="status-label">HEALTH</div>
+                    <div class="bar-track">
+                        <div id="player-health-fill" class="bar-fill player-bar"></div>
+                    </div>
+                    <div id="player-health-text" class="status-value">100</div>
+                </div>
+                <div class="status-block">
+                    <div class="status-label">ENEMY</div>
+                    <div class="bar-track">
+                        <div id="enemy-health-fill" class="bar-fill enemy-bar"></div>
+                    </div>
+                    <div id="enemy-health-text" class="status-value">100</div>
+                </div>
+            </div>
+
+            <div id="ammo-display">
+                <div class="ammo-line">
+                    <span id="ammo-count">12</span><span class="ammo-divider">/</span><span id="ammo-max">12</span>
+                </div>
+                <div id="reload-progress">
+                    <div id="reload-fill"></div>
+                </div>
+                <div id="ammo-label">AMMO</div>
+            </div>
+
+            <div id="damage-direction">
+                <svg viewBox="-50 -50 100 100" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+                    <path d="M 0 -34 L -10 -22 L -3 -22 L -3 -8 L 3 -8 L 3 -22 L 10 -22 Z"
+                          fill="rgba(255, 60, 60, 0.85)"
+                          stroke="rgba(255, 200, 200, 0.95)" stroke-width="0.6" />
+                </svg>
+            </div>
+
+            <div id="hit-marker"></div>
+            <div id="damage-vignette"></div>
+        </div>
+
+        <div id="start-screen" class="overlay">
+            <div class="overlay-card">
+                <h1>ARENA DUEL</h1>
+                <p class="tagline">A 3D first-person duel against an AI gunner.</p>
+                <div class="controls-info">
+                    <div class="control-row"><span class="key">↑ ↓</span><span>Move forward / back</span></div>
+                    <div class="control-row"><span class="key">← →</span><span>Turn left / right</span></div>
+                    <div class="control-row"><span class="key">SPACE</span><span>Shoot</span></div>
+                    <div class="control-row"><span class="key">R</span><span>Reload</span></div>
+                </div>
+                <button id="start-btn" class="action-btn">ENTER THE ARENA</button>
+                <p class="hint">Watch for the red marker — that's your opponent.</p>
+            </div>
+        </div>
+
+        <div id="end-screen" class="overlay hidden">
+            <div class="overlay-card">
+                <h1 id="end-title">VICTORY</h1>
+                <p id="end-subtitle">You defeated your opponent.</p>
+                <div id="end-stats" class="stats">
+                    <div class="stat"><span class="stat-label">Time</span><span id="stat-time">0s</span></div>
+                    <div class="stat"><span class="stat-label">Shots fired</span><span id="stat-shots">0</span></div>
+                    <div class="stat"><span class="stat-label">Hits landed</span><span id="stat-hits">0</span></div>
+                    <div class="stat"><span class="stat-label">Accuracy</span><span id="stat-accuracy">0%</span></div>
+                </div>
+                <button id="restart-btn" class="action-btn">FIGHT AGAIN</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="game.js"></script>
+</body>
+</html>
